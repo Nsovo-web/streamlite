@@ -5,6 +5,8 @@ import Home from './pages/Home';
 import Layout from './components/Layout';
 import ProtectedRoute from './components/ProtectedRoute';
 import Details from './pages/Details';
+import Search from './pages/Search';
+import MyList from './pages/MyList';
 
 export default function App() {
   return (
@@ -14,10 +16,9 @@ export default function App() {
       <Route path="/profiles" element={<ProtectedRoute><Profiles /></ProtectedRoute>} />
       <Route element={<ProtectedRoute requireProfile><Layout /></ProtectedRoute>}>
         <Route path="/" element={<Home />} />
-        <Route element={<ProtectedRoute requireProfile><Layout /></ProtectedRoute>}>
-          <Route path="/" element={<Home />} />
-          <Route path="/title/:id" element={<Details />} />
-        </Route>
+        <Route path="/title/:id" element={<Details />} />
+        <Route path="/search" element={<Search />} />
+        <Route path="/my-list" element={<MyList />} />
       </Route>
     </Routes>
   );

@@ -15,8 +15,24 @@ export default function Layout() {
         <NavLink to="/search">Search</NavLink>
         <NavLink to="/my-list">My List</NavLink>
         <span className="spacer" />
-        <button className="link" onClick={() => navigate('/profiles')}>{profile.name}</button>
-        <button className="link" onClick={logout}>Log out</button>
+
+        <button className="profile-btn" onClick={() => navigate('/profiles')} title="Switch profile">
+          <span className="nav-avatar">{profile.name[0].toUpperCase()}</span>
+          <span>{profile.name}</span>
+        </button>
+
+        <button
+  className="logout-switch"
+  role="switch"
+  aria-checked="true"
+  aria-label="Log out"
+  title="Log out"
+  onClick={logout}
+>
+  <span className="switch-track">
+    <span className="switch-knob" />
+  </span>
+</button>
       </nav>
       <main><Outlet /></main>
     </>

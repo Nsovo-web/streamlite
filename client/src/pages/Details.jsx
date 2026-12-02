@@ -53,7 +53,16 @@ export default function Details() {
   if (error) return <p className="error center">{error}</p>;
   if (!movie) return <p className="center">Loading...</p>;
 
-  const trailer = movie.videos?.results?.find((v) => v.site === 'YouTube' && v.type === 'Trailer');
+  // prefer an official trailer, then any trailer, then a teaser, then any YouTube video
+  const videos = movie.videos?.results?.filter((v) => v.site === 'YouTube') ?? [];
+  const pick = (type) => videos.filter((v) => v.type === type);
+  const trailer =
+    pick('Trailer').find((v) => v.official) ||
+    pick('Trailer')[0] ||
+    pick('Teaser').find((v) => v.official) ||
+    pick('Teaser')[0] ||
+    videos[0];
+
   const cast = movie.credits?.cast?.slice(0, 6).map((c) => c.name).join(', ');
 
   return (
@@ -73,13 +82,22 @@ export default function Details() {
         <button className={rating === 'down' ? 'active' : ''} onClick={() => rate('down')} aria-label="Thumbs down">Dislike</button>
       </div>
       {playing && (trailer ? (
-        <iframe
-          className="trailer"
-          src={`https://www.youtube.com/embed/${trailer.key}`}
-          title="Trailer"
-          allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
-          allowFullScreen
-        />
+        <>
+          <iframe
+            className="trailer"
+            src={`https://www.youtube-nocookie.com/embed/${trailer.key}`}
+            title="Trailer"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+            allowFullScreen
+          />
+          <p className="meta">
+            Video not loading?{' '}
+            <a href={`https://www.youtube.com/watch?v=${trailer.key}`} target="_blank" rel="noreferrer">
+              Watch it on YouTube
+            </a>
+          </p>
+        </>
       ) : <p className="meta">No trailer available.</p>)}
     </div>
   );
